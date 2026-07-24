@@ -1,0 +1,19 @@
+# 실제 OAuth client_id가 들어가는 로컬 전용 설정 파일.
+# 커밋용 템플릿은 manifest.example.json 참고 — 처음 받으면 이걸 manifest.json으로
+# 복사하고 본인 client_id를 채워 넣을 것.
+manifest.json
+
+# Chrome이 확장 프로그램을 패키징(.crx)할 때 만드는 개인키 — 절대 커밋 금지
+*.pem
+*.crx
+*.zip
+
+# OS/에디터 잡파일
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+
+# 로그/임시 파일
+*.log

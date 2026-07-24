@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>설정 - YouTube AI 재생목록 정리기</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <h1>설정</h1>
+
+  <section>
+    <h2>1. Gemini API 키 (무료)</h2>
+    <p class="hint">
+      <a href="https://aistudio.google.com/apikey" target="_blank">Google AI Studio</a>
+      에서 무료로 발급받은 키를 붙여넣으세요. 결제 정보 등록 없이 바로 발급됩니다.
+    </p>
+    <input type="password" id="apiKey" placeholder="AIza..." />
+  </section>
+
+  <section>
+    <h2>2. 소스 (분류할 영상을 가져올 곳)</h2>
+    <p class="hint">
+      "나중에 볼 동영상"은 API로 직접 읽을 수 없어서, 대신 "좋아요 표시한 영상"과
+      직접 고른 기존 재생목록들을 소스로 씁니다. 아래에서 재생목록을 체크하면 그 안의
+      영상들도 함께 가져와 재분류하고, 확정 시 원본 재생목록에서는 삭제되어 새 카테고리로
+      이동합니다.
+    </p>
+
+    <label class="checkbox-row">
+      <input type="checkbox" id="useLikedVideos" />
+      좋아요 표시한 영상 포함
+    </label>
+    <label class="checkbox-row sub">
+      <input type="checkbox" id="autoUnlike" />
+      확정 시 좋아요 자동 취소 (좋아요에서 가져온 영상만 해당)
+    </label>
+
+    <button id="loadPlaylistsBtn">재생목록 불러오기</button>
+
+    <p class="hint">소스로 쓸 기존 재생목록 (여러 개 선택 가능):</p>
+    <ul id="sourcePlaylistList" class="playlist-checklist">
+      <li class="empty-hint">먼저 재생목록을 불러오세요</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>3. 카테고리로 쓸 재생목록</h2>
+    <p class="hint">
+      체크된 재생목록의 제목이 그대로 분류 카테고리가 됩니다 (기본은 전체 선택).
+      아직 재생목록이 없는 카테고리는 아래에 직접 입력해서 추가할 수 있습니다.
+    </p>
+    <ul id="categoryPlaylistList" class="playlist-checklist">
+      <li class="empty-hint">먼저 재생목록을 불러오세요</li>
+    </ul>
+    <input type="text" id="categories" placeholder="예: 프로그래밍, 요리 (쉼표로 구분, 직접 추가용)" />
+  </section>
+
+  <button id="saveBtn">저장</button>
+  <p id="statusMsg"></p>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>
